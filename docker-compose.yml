@@ -1,0 +1,28 @@
+services:
+  bridge:
+    build: services/bridge
+    env_file: .env
+    ports:
+      - "8001:8001"
+    volumes:
+      - model-cache:/root/.cache/huggingface
+
+  frontend:
+    build: frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_BRIDGE_WS_URL=ws://localhost:8001/ws
+
+  nginx:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - bridge
+      - frontend
+
+volumes:
+  model-cache:

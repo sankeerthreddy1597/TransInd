@@ -1,0 +1,5 @@
+model: your-org/voxtral-mini-telugu
+port: 8000
+dtype: bfloat16
+enforce_eager: true
+max_model_len: 4096

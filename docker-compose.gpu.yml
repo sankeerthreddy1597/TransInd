@@ -1,0 +1,19 @@
+services:
+  vllm:
+    build: services/vllm
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              capabilities: [gpu]
+    ports:
+      - "8000:8000"
+    env_file: .env
+    volumes:
+      - model-cache:/root/.cache/huggingface
+
+  bridge:
+    environment:
+      - ASR_BACKEND=vllm_realtime
+      - VLLM_ASR_URL=ws://vllm:8000
